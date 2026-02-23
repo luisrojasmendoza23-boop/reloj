@@ -1,0 +1,101 @@
+:root {
+    --fondo: #ffffff;
+    --texto: #000000;
+    --reloj-fondo: #ffffff;
+    --borde: #e0e0e0;
+    --sombra: rgba(0,0,0,0.1);
+}
+
+body.modo-oscuro {
+    --fondo: #121212;
+    --texto: #ffffff;
+    --reloj-fondo: #1e1e1e;
+    --borde: #333333;
+    --sombra: rgba(0,0,0,0.5);
+}
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+.boton-modo {
+    position: absolute;
+    top: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 20px;
+    border: 1px solid var(--borde);
+    background: var(--reloj-fondo);
+    color: var(--texto);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contenedor-principal {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.reloj-analogico {
+    width: 140px;
+    height: 140px;
+    background-color: var(--reloj-fondo);
+    border-radius: 32px;
+    position: relative;
+    border: 2px solid var(--borde);
+    box-shadow: 0 10px 30px var(--sombra);
+}
+
+.aguja {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    background-color: var(--texto);
+    border-radius: 5px;
+    transform: translateX(-50%);
+}
+
+.hora { width: 5px; height: 25%; }
+.minuto { width: 4px; height: 35%; }
+.segundo { width: 2px; height: 40%; background-color: #ff3b30; }
+
+.punto-central {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: var(--texto);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.contenedor-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.reloj-digital {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.fecha-detallada {
+    font-size: 1.5rem;
+    opacity: 0.8;
+    text-transform: capitalize;
+}
